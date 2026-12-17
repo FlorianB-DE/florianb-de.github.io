@@ -11,12 +11,11 @@
 	},
 	"dependencies": {
 		"@heroicons/vue": "^2.2.0",
-		"showdown": "^2.1.0",
-		"vue": "^3.5.35"
+		"marked": "^18.4.2",
+		"vue": "^3.5.47"
 	},
 	"devDependencies": {
 		"@tailwindcss/vite": "^4.3.0",
-		"@types/showdown": "^2.0.6",
 		"@vitejs/plugin-vue": "^6.0.7",
 		"autoprefixer": "^10.5.0",
 		"postcss": "^8.5.23",

@@ -39,7 +39,7 @@ import { CommandLineIcon as solidIcon } from '@heroicons/vue/24/solid';
 import FractionSlider from './fraction_slider/FractionSlider.vue';
 import ContentSection from '../interfaces/ContentSection';
 import HoverBox from './HoverBox.vue';
-import showdown from 'showdown';
+import { marked } from 'marked';
 import projectList from '../content/projects/projects.json';
 import type Project from '../interfaces/Project';
 import type { EnrichedProject } from '../interfaces/Project';
@@ -76,11 +76,9 @@ const getImageFile = (fileName: string): string => {
 	return key ? project_images[key] : '';
 };
 
-const converter = new showdown.Converter();
-
 const getHTMLfromMD = (fileName: string): string => {
 	const mdKey = getMDFile(fileName);
-	return mdKey ? converter.makeHtml(project_data[mdKey]) : '';
+	return mdKey ? marked.parse(project_data[mdKey], { async: false }) : '';
 };
 
 const enrichedProjects = computed<EnrichedProject[]>(() =>
